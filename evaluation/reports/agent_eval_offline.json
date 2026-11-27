@@ -1,0 +1,366 @@
+{
+  "mode": "offline",
+  "generated_at": "2026-11-27T22:54:36+00:00",
+  "summary": {
+    "intent_recognition": "13/13",
+    "tool_selection": "13/13",
+    "status_and_error_handling": "13/13",
+    "output_content": "13/13",
+    "state_checks": "4/4",
+    "workflows_completed": "9/9"
+  },
+  "scenarios": [
+    {
+      "id": "tool_selection_explain",
+      "category": "successful_tool_selection",
+      "description": "A direct explanation request is routed to the explainer with the step-by-step flag.",
+      "turns": [
+        {
+          "message": "Explain recursion step by step",
+          "intent": "explain",
+          "tool_used": "explainer",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:explain",
+            "explainer",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "## recursion\nrecursion explained at intermediate level.\n\n### Step by step\n1. **Step 1**: Part 1 of understanding recursion.\n2. **Step 2**: Part 2 of understanding recursion.\n3. **Step 3**: Part 3 of understanding recursion.\n\n### Examples\n- A simple example of recursion.\n\n### Key points\n- Key idea of"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "tool_selection_plan_arabic",
+      "category": "successful_tool_selection",
+      "description": "An Arabic study plan request is routed to the planner and answered in Arabic.",
+      "turns": [
+        {
+          "message": "اعمل لي خطة مذاكرة لمادة الفيزياء. المواضيع: الحركة, الطاقة. عندي 2 ساعات يوميا لمدة 7 ايام",
+          "intent": "study_plan",
+          "tool_used": "planner",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:study_plan",
+            "planner",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "## خطة مذاكرة لمادة الفيزياء\n7 يوم، 2.0 ساعة يوميًا (إجمالي 840 دقيقة)، المستوى: متوسط\n\n### الأولويات وتوزيع الوقت\n- الحركة: أولوية عالية، 335 دقيقة مذاكرة + 85 دقيقة مراجعة\n- الطاقة: أولوية متوسطة، 335 دقيقة مذاكرة + 85 دقيقة مراجعة\n\n### الجدول اليومي\n**اليوم 1 (2026-11-27، 120 دقيقة)**\n- الحركة: 8"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "plan_then_explain",
+      "category": "multi_step_workflow",
+      "description": "Study plan followed by an explanation of the topics from that plan.",
+      "turns": [
+        {
+          "message": "Make me a study plan for Biology. Topics: cells, genetics, ecology. I have 2 hours per day for 10 days.",
+          "intent": "study_plan",
+          "tool_used": "planner",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:study_plan",
+            "planner",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true,
+            "state": true
+          },
+          "passed": true,
+          "response_excerpt": "## Study plan for Biology\n10 days, 2.0 h/day (1200 minutes in total), difficulty: intermediate\n\n### Priorities and time allocation\n- cells: high priority, 320 min study + 80 min revision\n- genetics: medium priority, 320 min study + 80 min revision\n- ecology: low priority, 320 min study + 80 min revi"
+        },
+        {
+          "message": "Explain the difficult topics from this plan",
+          "intent": "explain",
+          "tool_used": "explainer",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:explain",
+            "explainer",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "## cells\ncells explained at intermediate level.\n\n### Examples\n- A simple example of cells.\n\n### Key points\n- Key idea of cells\n- Why cells matters\n\n### Common mistakes\n- Confusing cells with a related concept\n\n## genetics\ngenetics explained at intermediate level.\n\n### Examples\n- A simple example of "
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "quiz_answer_evaluate",
+      "category": "multi_step_workflow",
+      "description": "Quiz generation hides answers, the student replies, and the evaluator grades deterministically.",
+      "turns": [
+        {
+          "message": "Quiz me on photosynthesis with 3 questions: multiple choice and true/false",
+          "intent": "quiz",
+          "tool_used": "quiz",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:quiz",
+            "quiz",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true,
+            "state": true
+          },
+          "passed": true,
+          "response_excerpt": "## Quiz: photosynthesis\n3 questions, difficulty: intermediate\n\n**1. Question 1 about photosynthesis?**\n   A) Option A for question 1\n   B) Option B for question 1\n   C) Option C for question 1\n   D) Option D for question 1\n**2. Question 2 about photosynthesis?**\n   True / False\n**3. Question 3 about"
+        },
+        {
+          "message": "1: A, 2: True, 3: C",
+          "intent": "evaluate",
+          "tool_used": "evaluator",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:rule:evaluate",
+            "evaluator",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true,
+            "state": true
+          },
+          "passed": true,
+          "response_excerpt": "## Score: 20/30 (66.7%)\nGood progress. Review the questions you missed to close the remaining gaps.\n\n**Question 1** (correct, 10/10)\n- Your answer: A\n- Feedback: Correct. This follows from the definition of photosynthesis.\n**Question 2** (incorrect, 0/10)\n- Your answer: True\n- Correct answer: False\n"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "plan_then_quiz",
+      "category": "multi_step_workflow",
+      "description": "A quiz is generated from the topics of the previous study plan.",
+      "turns": [
+        {
+          "message": "Make me a study plan for Chemistry. Topics: acids, bases. I have 3 hours per day for 5 days.",
+          "intent": "study_plan",
+          "tool_used": "planner",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:study_plan",
+            "planner",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "## Study plan for Chemistry\n5 days, 3.0 h/day (900 minutes in total), difficulty: intermediate\n\n### Priorities and time allocation\n- acids: high priority, 360 min study + 90 min revision\n- bases: medium priority, 360 min study + 90 min revision\n\n### Daily schedule\n**Day 1 (2026-11-27, 180 min)**\n- a"
+        },
+        {
+          "message": "Give me a quiz on these topics",
+          "intent": "quiz",
+          "tool_used": "quiz",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:quiz",
+            "quiz",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true,
+            "state": true
+          },
+          "passed": true,
+          "response_excerpt": "## Quiz: acids, bases\n5 questions, difficulty: intermediate\n\n**1. Question 1 about acids?**\n   A) Option A for question 1\n   B) Option B for question 1\n   C) Option C for question 1\n   D) Option D for question 1\n**2. Question 2 about bases?**\n   A) Option A for question 2\n   B) Option B for question"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "ambiguous_request",
+      "category": "ambiguous_request",
+      "description": "A vague request is answered with a clarification and no tool is executed.",
+      "turns": [
+        {
+          "message": "help me study",
+          "intent": "clarify",
+          "tool_used": null,
+          "status": "clarify",
+          "steps": 3,
+          "trace": [
+            "understand:llm:clarify",
+            "clarify",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "I can build a study plan, explain a topic, generate a quiz, or evaluate your answer. Which would you like, and for which subject or topic?"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "invalid_input_is_clarified",
+      "category": "input_validation",
+      "description": "An impossible number of study hours is rejected by validation and the student is asked to fix it.",
+      "turns": [
+        {
+          "message": "Make a study plan for Math. Topics: algebra, calculus. I can study 30 hours per day for 5 days.",
+          "intent": "study_plan",
+          "tool_used": null,
+          "status": "clarify",
+          "steps": 4,
+          "trace": [
+            "understand:llm:study_plan",
+            "planner:invalid_input",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "Please fix: how many hours per day you can study: Input should be less than or equal to 16."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "provider_failure_is_graceful",
+      "category": "tool_failure",
+      "description": "The quiz generator fails because the provider is down; the agent apologises and keeps working for other tools.",
+      "turns": [
+        {
+          "message": "Generate a quiz on algebra",
+          "intent": "quiz",
+          "tool_used": null,
+          "status": "error",
+          "steps": 5,
+          "trace": [
+            "understand:llm:quiz",
+            "quiz:error:llm_unavailable",
+            "validate",
+            "handle_error",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "Sorry, the language model is not reachable right now, so I could not complete this request. Your study context is saved; please try again in a moment."
+        },
+        {
+          "message": "Explain algebra",
+          "intent": "explain",
+          "tool_used": "explainer",
+          "status": "ok",
+          "steps": 4,
+          "trace": [
+            "understand:llm:explain",
+            "explainer",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true
+          },
+          "passed": true,
+          "response_excerpt": "## algebra\nalgebra explained at intermediate level.\n\n### Examples\n- A simple example of algebra.\n\n### Key points\n- Key idea of algebra\n- Why algebra matters\n\n### Common mistakes\n- Confusing algebra with a related concept"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "malformed_output_is_retried",
+      "category": "tool_failure",
+      "description": "The model returns invalid JSON twice; the graph retries the tool node and succeeds.",
+      "turns": [
+        {
+          "message": "Create a quiz about geometry",
+          "intent": "quiz",
+          "tool_used": "quiz",
+          "status": "ok",
+          "steps": 6,
+          "trace": [
+            "understand:llm:quiz",
+            "quiz:error:malformed_output",
+            "validate",
+            "quiz",
+            "validate",
+            "respond"
+          ],
+          "checks": {
+            "intent": true,
+            "tool": true,
+            "status": true,
+            "content": true,
+            "trace": true
+          },
+          "passed": true,
+          "response_excerpt": "## Quiz: geometry\n5 questions, difficulty: intermediate\n\n**1. Question 1 about geometry?**\n   A) Option A for question 1\n   B) Option B for question 1\n   C) Option C for question 1\n   D) Option D for question 1\n**2. Question 2 about geometry?**\n   A) Option A for question 2\n   B) Option B for questi"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

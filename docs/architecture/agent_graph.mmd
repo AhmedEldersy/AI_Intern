@@ -1,0 +1,43 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	understand(understand)
+	clarify(clarify)
+	chitchat(chitchat)
+	planner(planner)
+	explainer(explainer)
+	quiz(quiz)
+	evaluator(evaluator)
+	validate(validate)
+	handle_error(handle_error)
+	respond(respond)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> understand;
+	chitchat --> respond;
+	clarify --> respond;
+	evaluator --> validate;
+	explainer --> validate;
+	handle_error --> respond;
+	planner --> validate;
+	quiz --> validate;
+	understand -.-> chitchat;
+	understand -.-> clarify;
+	understand -.-> evaluator;
+	understand -.-> explainer;
+	understand -.-> handle_error;
+	understand -.-> planner;
+	understand -.-> quiz;
+	validate -.-> evaluator;
+	validate -.-> explainer;
+	validate -.-> handle_error;
+	validate -.-> planner;
+	validate -.-> quiz;
+	validate -.-> respond;
+	respond --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

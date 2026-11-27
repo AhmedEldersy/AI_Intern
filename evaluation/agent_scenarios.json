@@ -1,0 +1,121 @@
+{
+  "scenarios": [
+    {
+      "id": "tool_selection_explain",
+      "category": "successful_tool_selection",
+      "description": "A direct explanation request is routed to the explainer with the step-by-step flag.",
+      "turns": [
+        {
+          "message": "Explain recursion step by step",
+          "expect": {"intent": "explain", "tool": "explainer", "status": "ok", "contains": ["recursion", "1. **Step 1**"]}
+        }
+      ]
+    },
+    {
+      "id": "tool_selection_plan_arabic",
+      "category": "successful_tool_selection",
+      "description": "An Arabic study plan request is routed to the planner and answered in Arabic.",
+      "turns": [
+        {
+          "message": "اعمل لي خطة مذاكرة لمادة الفيزياء. المواضيع: الحركة, الطاقة. عندي 2 ساعات يوميا لمدة 7 ايام",
+          "expect": {"intent": "study_plan", "tool": "planner", "status": "ok", "contains": ["خطة مذاكرة", "الحركة", "الطاقة"]}
+        }
+      ]
+    },
+    {
+      "id": "plan_then_explain",
+      "category": "multi_step_workflow",
+      "description": "Study plan followed by an explanation of the topics from that plan.",
+      "turns": [
+        {
+          "message": "Make me a study plan for Biology. Topics: cells, genetics, ecology. I have 2 hours per day for 10 days.",
+          "expect": {"intent": "study_plan", "tool": "planner", "status": "ok", "contains": ["Study plan for Biology", "revision"], "context_topics": ["cells", "genetics", "ecology"]}
+        },
+        {
+          "message": "Explain the difficult topics from this plan",
+          "expect": {"intent": "explain", "tool": "explainer", "status": "ok", "contains": ["cells", "genetics", "ecology"]}
+        }
+      ]
+    },
+    {
+      "id": "quiz_answer_evaluate",
+      "category": "multi_step_workflow",
+      "description": "Quiz generation hides answers, the student replies, and the evaluator grades deterministically.",
+      "turns": [
+        {
+          "message": "Quiz me on photosynthesis with 3 questions: multiple choice and true/false",
+          "expect": {"intent": "quiz", "tool": "quiz", "status": "ok", "contains": ["Question 1 about photosynthesis"], "not_contains": ["Correct answer", "This follows from the definition"], "active_quiz": true}
+        },
+        {
+          "message": "1: A, 2: True, 3: C",
+          "expect": {"intent": "evaluate", "tool": "evaluator", "status": "ok", "contains": ["20/30", "66.7%"], "active_quiz": false}
+        }
+      ]
+    },
+    {
+      "id": "plan_then_quiz",
+      "category": "multi_step_workflow",
+      "description": "A quiz is generated from the topics of the previous study plan.",
+      "turns": [
+        {
+          "message": "Make me a study plan for Chemistry. Topics: acids, bases. I have 3 hours per day for 5 days.",
+          "expect": {"intent": "study_plan", "tool": "planner", "status": "ok", "contains": ["acids", "bases"]}
+        },
+        {
+          "message": "Give me a quiz on these topics",
+          "expect": {"intent": "quiz", "tool": "quiz", "status": "ok", "contains": ["acids, bases"], "active_quiz": true}
+        }
+      ]
+    },
+    {
+      "id": "ambiguous_request",
+      "category": "ambiguous_request",
+      "description": "A vague request is answered with a clarification and no tool is executed.",
+      "turns": [
+        {
+          "message": "help me study",
+          "expect": {"intent": "clarify", "tool": null, "status": "clarify", "contains": ["study plan"]}
+        }
+      ]
+    },
+    {
+      "id": "invalid_input_is_clarified",
+      "category": "input_validation",
+      "description": "An impossible number of study hours is rejected by validation and the student is asked to fix it.",
+      "turns": [
+        {
+          "message": "Make a study plan for Math. Topics: algebra, calculus. I can study 30 hours per day for 5 days.",
+          "expect": {"intent": "study_plan", "tool": null, "status": "clarify", "contains": ["less than or equal to 16"]}
+        }
+      ]
+    },
+    {
+      "id": "provider_failure_is_graceful",
+      "category": "tool_failure",
+      "description": "The quiz generator fails because the provider is down; the agent apologises and keeps working for other tools.",
+      "llm": {"fail_tasks": ["quiz_generation"]},
+      "turns": [
+        {
+          "message": "Generate a quiz on algebra",
+          "expect": {"intent": "quiz", "tool": null, "status": "error", "contains": ["not reachable"], "not_contains": ["Traceback", "LLMError"]}
+        },
+        {
+          "message": "Explain algebra",
+          "expect": {"intent": "explain", "tool": "explainer", "status": "ok", "contains": ["algebra"]}
+        }
+      ]
+    },
+    {
+      "id": "malformed_output_is_retried",
+      "category": "tool_failure",
+      "description": "The model returns invalid JSON twice; the graph retries the tool node and succeeds.",
+      "llm": {"malformed": {"quiz_generation": 2}},
+      "turns": [
+        {
+          "message": "Create a quiz about geometry",
+          "expect": {"intent": "quiz", "tool": "quiz", "status": "ok", "contains": ["Question 1 about geometry"], "trace_contains": ["quiz:error:malformed_output"]}
+        }
+      ]
+    }
+  ]
+}

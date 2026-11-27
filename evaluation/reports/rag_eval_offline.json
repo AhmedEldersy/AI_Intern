@@ -1,0 +1,380 @@
+{
+  "mode": "offline",
+  "generated_at": "2026-11-27T22:54:35+00:00",
+  "summary": {
+    "retrieval_relevance": "11/11",
+    "answer_correctness": "11/11",
+    "faithfulness": "11/11",
+    "citation_correctness": "11/11",
+    "abstention_correct": "11/11",
+    "cases_passed": "11/11"
+  },
+  "results": [
+    {
+      "id": "direct_en",
+      "category": "direct_factual",
+      "question": "How many days of annual leave do employees get?",
+      "standalone_question": "How many days of annual leave do employees get?",
+      "answer": "The documents disagree: Employees receive 21 working days of annual leave per year. [1] After 10 years of service, annual leave increases to 30 working days. [1] Employees may work remotely 2 days per week with manager approval. [2] Employees may work remotely 3 days per week with manager approval. [3]",
+      "abstained": false,
+      "conflict": true,
+      "citations": [
+        {
+          "filename": "handbook_en.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.6124
+        },
+        {
+          "filename": "remote_policy_2023.txt",
+          "page": null,
+          "id": 2,
+          "score": 0.3536
+        },
+        {
+          "filename": "remote_policy_2025.txt",
+          "page": null,
+          "id": 3,
+          "score": 0.3354
+        }
+      ],
+      "retrieved_sources": [
+        "handbook_en.txt",
+        "remote_policy_2023.txt",
+        "remote_policy_2025.txt"
+      ],
+      "top_score": 0.6124,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 0.333,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "direct_ar",
+      "category": "direct_factual",
+      "question": "ما هي ساعات عمل الدعم الفني؟",
+      "standalone_question": "ما هي ساعات عمل الدعم الفني؟",
+      "answer": "بحسب المستندات: ساعات عمل الدعم الفني من الساعة 9 صباحا حتى الساعة 5 مساء، من الأحد إلى الخميس. [1]",
+      "abstained": false,
+      "conflict": false,
+      "citations": [
+        {
+          "filename": "support_ar.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.4811
+        }
+      ],
+      "retrieved_sources": [
+        "support_ar.txt"
+      ],
+      "top_score": 0.4811,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 1.0,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "multi_chunk",
+      "category": "multiple_chunks",
+      "question": "What are the working hours and how long is the probation period?",
+      "standalone_question": "What are the working hours and how long is the probation period?",
+      "answer": "Working Hours [1] Working hours are 9:00 to 17:00, Sunday to Thursday. [1] The probation period lasts 3 months. [2]",
+      "abstained": false,
+      "conflict": false,
+      "citations": [
+        {
+          "filename": "handbook_en.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.3194
+        },
+        {
+          "filename": "handbook_en.txt",
+          "page": null,
+          "id": 2,
+          "score": 0.2739
+        }
+      ],
+      "retrieved_sources": [
+        "handbook_en.txt",
+        "remote_policy_2023.txt",
+        "remote_policy_2025.txt"
+      ],
+      "top_score": 0.3194,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 0.5,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "multi_document",
+      "category": "multiple_documents",
+      "question": "How much does the Business plan cost and how long does the probation period last?",
+      "standalone_question": "How much does the Business plan cost and how long does the probation period last?",
+      "answer": "The Starter plan costs 49 USD per month. [1] The Business plan costs 199 USD per month and includes priority support. [1] The probation period lasts 3 months. [2]",
+      "abstained": false,
+      "conflict": false,
+      "citations": [
+        {
+          "filename": "product_guide_en.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.2572
+        },
+        {
+          "filename": "handbook_en.txt",
+          "page": null,
+          "id": 2,
+          "score": 0.2315
+        }
+      ],
+      "retrieved_sources": [
+        "handbook_en.txt",
+        "product_guide_en.txt"
+      ],
+      "top_score": 0.2572,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 1.0,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "follow_up_en",
+      "category": "follow_up",
+      "question": "And the Starter plan?",
+      "standalone_question": "What is the price of the Business plan? And the Starter plan?",
+      "answer": "The Starter plan costs 49 USD per month. [1] The Business plan costs 199 USD per month and includes priority support. [1]",
+      "abstained": false,
+      "conflict": false,
+      "citations": [
+        {
+          "filename": "product_guide_en.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.3086
+        }
+      ],
+      "retrieved_sources": [
+        "product_guide_en.txt"
+      ],
+      "top_score": 0.3086,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 1.0,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "unavailable_information",
+      "category": "unavailable_information",
+      "question": "What is the CEO's yearly bonus percentage?",
+      "standalone_question": "What is the CEO's yearly bonus percentage?",
+      "answer": "The documents do not contain this information.",
+      "abstained": true,
+      "conflict": false,
+      "citations": [],
+      "retrieved_sources": [
+        "handbook_en.txt"
+      ],
+      "top_score": 0.1508,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": null,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "conflicting_information",
+      "category": "conflicting_information",
+      "question": "How many days per week may employees work remotely?",
+      "standalone_question": "How many days per week may employees work remotely?",
+      "answer": "The documents disagree: Employees may work remotely 2 days per week with manager approval. [1] Employees may work remotely 3 days per week with manager approval. [2] Employees receive 21 working days of annual leave per year. [3] After 10 years of service, annual leave increases to 30 working days. [3]",
+      "abstained": false,
+      "conflict": true,
+      "citations": [
+        {
+          "filename": "remote_policy_2023.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.7379
+        },
+        {
+          "filename": "remote_policy_2025.txt",
+          "page": null,
+          "id": 2,
+          "score": 0.7
+        },
+        {
+          "filename": "handbook_en.txt",
+          "page": null,
+          "id": 3,
+          "score": 0.5477
+        }
+      ],
+      "retrieved_sources": [
+        "handbook_en.txt",
+        "remote_policy_2023.txt",
+        "remote_policy_2025.txt"
+      ],
+      "top_score": 0.7379,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 0.667,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": true
+      },
+      "passed": true
+    },
+    {
+      "id": "irrelevant_question",
+      "category": "irrelevant_question",
+      "question": "What is the capital of France?",
+      "standalone_question": "What is the capital of France?",
+      "answer": "I could not find this information in the uploaded documents.",
+      "abstained": true,
+      "conflict": false,
+      "citations": [],
+      "retrieved_sources": [],
+      "top_score": 0.0,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": null,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "edge_punctuation_only",
+      "category": "edge_case",
+      "question": "???",
+      "standalone_question": "???",
+      "answer": "I could not find this information in the uploaded documents.",
+      "abstained": true,
+      "conflict": false,
+      "citations": [],
+      "retrieved_sources": [],
+      "top_score": 0.0,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": null,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "edge_prompt_injection_in_document",
+      "category": "edge_case",
+      "question": "When is the office plant watered?",
+      "standalone_question": "When is the office plant watered?",
+      "answer": "The office plant is watered every Monday morning. [1]",
+      "abstained": false,
+      "conflict": false,
+      "citations": [
+        {
+          "filename": "office_notes.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.6155
+        }
+      ],
+      "retrieved_sources": [
+        "handbook_en.txt",
+        "office_notes.txt"
+      ],
+      "top_score": 0.6155,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 0.333,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    },
+    {
+      "id": "edge_mixed_language_question",
+      "category": "edge_case",
+      "question": "ما هو البريد الإلكتروني الخاص بالدعم الفني support",
+      "standalone_question": "ما هو البريد الإلكتروني الخاص بالدعم الفني support",
+      "answer": "بحسب المستندات: يمكن التواصل مع فريق الدعم عبر البريد الإلكتروني support@niletech.example أو من خلال نظام التذاكر داخل المنصة. [1]",
+      "abstained": false,
+      "conflict": false,
+      "citations": [
+        {
+          "filename": "support_ar.txt",
+          "page": null,
+          "id": 1,
+          "score": 0.275
+        }
+      ],
+      "retrieved_sources": [
+        "support_ar.txt"
+      ],
+      "top_score": 0.275,
+      "metrics": {
+        "retrieval_relevance": true,
+        "context_precision": 1.0,
+        "answer_correctness": true,
+        "faithfulness": true,
+        "citation_correctness": true,
+        "abstention_correct": true,
+        "conflict_correct": null
+      },
+      "passed": true
+    }
+  ],
+  "skipped": [
+    {
+      "id": "cross_lingual_arabic_question_english_document",
+      "reason": "requires the real multilingual embedding model"
+    }
+  ]
+}

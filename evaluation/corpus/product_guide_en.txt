@@ -1,0 +1,9 @@
+NileBot Product Guide
+
+NileBot is a customer service assistant that understands Arabic and English.
+
+Pricing
+The Starter plan costs 49 USD per month. The Business plan costs 199 USD per month and includes priority support.
+
+Limits
+Each workspace can upload documents up to 20 MB per file. Conversation data is retained for 30 days.
